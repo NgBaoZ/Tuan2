@@ -1,0 +1,244 @@
+* {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Arial', sans-serif;
+        }
+
+        body {
+            display: flex;
+            justify-content: center;
+            align-items: flex-start;
+            min-height: 100vh;
+            background: #f0f4f8;
+            padding: 20px;
+            position: relative;
+            flex-direction: column;
+            /* Thêm để xử lý flex cho nút */
+        }
+
+        .quiz-container {
+            display: flex;
+            gap: 20px;
+            max-width: 1200px;
+            width: 100%;
+        }
+
+        .question-area {
+            flex: 0.8;
+            background: white;
+            padding: 20px;
+            border: 2px solid black;
+            border-radius: 10px;
+            min-height: 600px;
+            overflow-y: auto;
+            max-width: 1200px;
+            margin-left: 140px;
+        }
+
+        .question-area h2 {
+            margin-bottom: 20px;
+            color: #333;
+        }
+
+        .question {
+            margin-bottom: 30px;
+            position: relative;
+            padding-right: 80px;
+        }
+
+        .question-content {
+            
+        }
+
+        .question p {
+            margin-bottom: 10px;
+            font-size: 16px;
+        }
+
+        .question img {
+            max-width: 100%;
+            height: auto;
+            margin-bottom: 10px;
+        }
+
+        .options {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .options label {
+            padding: 10px;
+            background: #f5f5f5;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+
+        .options input {
+            margin-right: 10px;
+        }
+
+        .flag-btn {
+            background: black;
+            color: white;
+            border: none;
+            padding: 5px 10px;
+            border-radius: 5px;
+            cursor: pointer;
+            position: absolute;
+            top: -10px;
+            right: 0;
+            z-index: 1;
+        }
+
+        .flag-btn:hover {
+            background: #333;
+        }
+
+        .flag-btn.flagged {
+            background: red;
+        }
+
+        .sidebar {
+            flex: 1;
+            width: 300px;
+            /* Tăng từ 200px lên 300px */
+            position: fixed;
+            right: 20px;
+            top: 20px;
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        .timer {
+            background: #bdbdbd;
+            padding: 15px;
+            border: 2px solid black;
+            border-radius: 10px;
+            color: white;
+            text-align: center;
+            position: relative;
+            width: 100%;
+            /* Chiếm toàn bộ chiều rộng của .sidebar */
+        }
+
+        .timer span {
+            font-size: 18px;
+            font-weight: bold;
+        }
+
+        .progress-bar {
+            width: 100%;
+            height: 10px;
+            background: #ddd;
+            border-radius: 5px;
+            margin-top: 10px;
+            overflow: hidden;
+        }
+
+        .progress {
+            height: 100%;
+            background: #4caf50;
+            width: 100%; /* Sẽ được cập nhật bằng JavaScript */
+            transition: width 1s linear; /* Hiệu ứng mượt mà khi thay đổi */
+        }
+
+        .question-list {
+            background: #0288d1;
+            padding: 15px;
+            border: 2px solid black;
+            border-radius: 10px;
+            min-height: 200px; /* Chiều cao tối thiểu */
+            overflow-y: auto; /* Cuộn dọc khi cần */
+            flex-grow: 1; /* Mở rộng để lấp đầy không gian còn lại */
+            position: relative;
+            display: grid;
+            grid-template-columns: repeat(5, 1fr);
+            /* 5 ô mỗi hàng */
+            gap: 6px;
+            /* Giảm khoảng cách giữa các ô */
+            width: 100%;
+            /* Chiếm toàn bộ chiều rộng của .sidebar */
+        }
+
+        .question-list button {
+            width: 32px;
+            /* Kích thước ô vuông */
+            height: 32px;
+            /* Kích thước ô vuông */
+            padding: 0;
+            margin: 0;
+            background: white;
+            border: none;
+            border-radius: 3px;
+            /* Bo góc nhẹ */
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 16px;
+            /* Kích thước số */
+            transition: transform 0.3s ease;
+        }
+
+        .question-list button:hover {
+            transform: scale(1.1);
+        }
+
+        .question-list button.flagged {
+            background: red;
+            color: white;
+        }
+
+        .submit-btn {
+            background: #d32f2f;
+            color: white;
+            border: none;
+            padding: 15px;
+            border-radius: 10px;
+            font-size: 18px;
+            font-weight: bold;
+            cursor: pointer;
+            width: 200px;
+            position: fixed;
+            /* Cố định ở dưới cùng */
+            bottom: 20px;
+            /* Khoảng cách 20px từ đáy */
+            left: 80%;
+            /* Căn giữa theo chiều ngang */
+            z-index: 1000;
+            /* Đảm bảo nằm trên các phần tử khác */
+        }
+
+        .submit-btn:hover {
+            background: #b71c1c;
+        }
+
+        @media (max-width: 900px) {
+            .quiz-container {
+                flex-direction: column;
+            }
+
+            .question-area {
+                max-width: 100%;
+                flex: 1;
+            }
+
+            .sidebar {
+                position: static;
+                width: 100%;
+                margin-top: 20px;
+            }
+
+            .submit-btn {
+                position: fixed;
+                /* Giữ fixed trên màn hình nhỏ */
+                bottom: 20px;
+                left: 50%;
+                transform: translateX(-50%); /* Căn giữa trên màn hình nhỏ */
+                width: 200px;
+                max-width: 90%;
+            }
+        }
